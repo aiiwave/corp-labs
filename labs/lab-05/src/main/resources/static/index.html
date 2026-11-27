@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Rental · Rental Requests</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <h1>Car Rental</h1>
+    <p class="sub">Rental Requests desk · sign in to create, read and approve requests</p>
+  </header>
+
+  <main>
+    <section class="card" id="roles">
+      <h2>Roles</h2>
+      <ul>
+        <li><strong>AGENT</strong> (junior): creates and reads rental requests. Cannot approve.</li>
+        <li><strong>MANAGER</strong> (senior): everything an agent does, and may <em>approve</em> a request.</li>
+      </ul>
+      <p class="dev"><span class="badge">dev-only</span>
+        <code>agent</code> / <code>agent-dev</code> &nbsp;·&nbsp;
+        <code>manager</code> / <code>manager-dev</code></p>
+    </section>
+
+    <section class="card" id="login-card">
+      <h2>Sign in</h2>
+      <form id="login-form" autocomplete="off">
+        <label>Username <input id="username" name="username" type="text" autocomplete="username"></label>
+        <label>Password <input id="password" name="password" type="password" autocomplete="current-password"></label>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section class="card" id="session-card" hidden>
+      <h2>Signed in</h2>
+      <p>User <strong id="who-name"></strong> · role <strong id="who-role"></strong>
+         · token lifetime <strong id="who-expires"></strong></p>
+      <button id="logout" type="button" class="secondary">Log out</button>
+    </section>
+
+    <section class="card" id="api-card">
+      <h2>Rental requests API</h2>
+      <p class="hint">These calls work signed out too: you will see <code>401</code>.</p>
+      <div class="row">
+        <label>Business key <input id="business-key" type="text"></label>
+        <label>Title <input id="title" type="text" value="Toyota Camry, 3 days" maxlength="120"></label>
+      </div>
+      <div class="row buttons">
+        <button id="create" type="button">Create rental request</button>
+        <button id="read" type="button" class="secondary">Read it</button>
+        <button id="approve" type="button" class="danger">Approve it (MANAGER only)</button>
+      </div>
+      <p class="hint">Last request: <code id="last-id">none yet</code></p>
+    </section>
+
+    <section class="card" id="result-card">
+      <h2>Last response</h2>
+      <pre id="result">Nothing yet.</pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
