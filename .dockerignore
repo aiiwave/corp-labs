@@ -1,0 +1,14 @@
+**/target
+.git
+**/.idea
+.env
+*.md
+**/*.md
+.github
+untitled
+labs/untitled1
+labs/lab-01
+labs/lab-02
+labs/lab-03
+labs/lab-04
+labs/lab-05
