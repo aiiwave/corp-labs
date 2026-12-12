@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Rental</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M6 19l2-6a2 2 0 012-1h12a2 2 0 012 1l2 6v4h-3v-2H9v2H6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+  <!-- signed out -->
+  <div id="auth-view" class="auth">
+    <section class="hero">
+      <div class="brand"><span class="logo">CR</span> Car Rental</div>
+      <h1>Pick a car. Send a request. Follow it to the keys.</h1>
+      <p class="lead">Create an account, file a rental request and watch its status move from
+        <span class="badge s-REQUESTED">REQUESTED</span> to <span class="badge s-APPROVED">APPROVED</span>
+        to <span class="badge s-RENTED">RENTED</span>.</p>
+      <ul class="roles">
+        <li><span class="badge r-USER">USER</span> files and follows their own requests</li>
+        <li><span class="badge r-MANAGER">MANAGER</span> sees all requests, approves them and gives access to people</li>
+        <li><span class="badge r-ADMIN">ADMIN</span> watches requests and users, read only</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="login">Sign in</button>
+        <button type="button" class="tab" data-tab="register">Create account</button>
+      </div>
+
+      <form id="login-form" autocomplete="off">
+        <label>Username <input id="login-username" type="text" autocomplete="username" required></label>
+        <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="primary wide">Sign in</button>
+      </form>
+
+      <form id="register-form" autocomplete="off" hidden>
+        <div class="grid2">
+          <label>Full name <input id="reg-fullname" type="text" maxlength="100" required></label>
+          <label>Phone <input id="reg-phone" type="tel" maxlength="30" placeholder="optional"></label>
+        </div>
+        <div class="grid2">
+          <label>Username <input id="reg-username" type="text" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]+" autocomplete="username" required></label>
+          <label>Email <input id="reg-email" type="email" maxlength="120" autocomplete="email" required></label>
+        </div>
+        <div class="grid2">
+          <label>Password <input id="reg-password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+          <label>Repeat password <input id="reg-password2" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+        </div>
+        <p class="hint">At least 8 characters. Your password is stored as a BCrypt hash, never as text.</p>
+        <p class="form-error" id="register-error" hidden></p>
+        <button type="submit" class="primary wide">Create account</button>
+      </form>
+
+      <div class="demo">
+        <span class="badge dev">dev profile</span> demo accounts (click to fill):
+        <button type="button" class="chip" data-fill="user:user-dev">user</button>
+        <button type="button" class="chip" data-fill="manager:manager-dev">manager</button>
+        <button type="button" class="chip" data-fill="admin:admin-dev">admin</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- signed in -->
+  <div id="app-view" hidden>
+    <header class="top">
+      <div class="brand"><span class="logo">CR</span> Car Rental</div>
+      <nav id="nav" aria-label="Sections"></nav>
+      <div class="me">
+        <span id="me-name" class="me-name"></span>
+        <span id="me-role" class="badge"></span>
+        <button type="button" id="logout" class="ghost">Log out</button>
+      </div>
+    </header>
+    <main id="content"></main>
+  </div>
+
+  <details id="console">
+    <summary>Last API call <span id="console-status"></span></summary>
+    <pre id="result">Nothing yet.</pre>
+  </details>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

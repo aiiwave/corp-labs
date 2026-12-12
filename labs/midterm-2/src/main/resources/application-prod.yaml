@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${CSS_DB_URL}
+    username: ${CSS_DB_USER}
+    password: ${CSS_DB_PASSWORD}
+
+app:
+  jwt:
+    secret: ${CSS_JWT_SECRET}
+  downstream:
+    base-url: ${CSS_DOWNSTREAM_URL:http://localhost:9090}
+    timeout: 2s
+  bootstrap:
+    # the first ADMIN is created from this variable when there is none; empty means: create nobody
+    admin-password: ${CSS_ADMIN_PASSWORD:}
